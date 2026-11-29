@@ -1,0 +1,17 @@
+{
+  "name": "hunt-skills",
+  "owner": { "name": "hunt-skills", "url": "https://github.com/hunt-skills" },
+  "metadata": {
+    "description": "Audit skills for coding agents: coverage-ledgered, adversarially verified hunts for bugs that only appear at scale."
+  },
+  "plugins": [
+    {
+      "name": "perf-hunt",
+      "source": "./",
+      "description": "Repository-wide performance and scalability audit with verified, cost-modelled findings and lint-rule signatures.",
+      "version": "0.1.0",
+      "category": "code-quality",
+      "keywords": ["performance", "scalability", "n+1", "unbounded-query", "pagination", "multi-tenant"]
+    }
+  ]
+}

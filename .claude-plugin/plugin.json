@@ -1,0 +1,10 @@
+{
+  "name": "perf-hunt",
+  "version": "0.1.0",
+  "description": "Repository-wide performance and scalability audit: finds N+1 queries, unbounded reads, missing pagination, over-fetching and cross-tenant scans, with verified cost-modelled findings.",
+  "author": { "name": "hunt-skills", "url": "https://github.com/hunt-skills" },
+  "homepage": "https://github.com/hunt-skills/perf-hunt",
+  "repository": "https://github.com/hunt-skills/perf-hunt",
+  "license": "MIT",
+  "keywords": ["performance", "scalability", "code-audit", "n+1", "database", "multi-tenant", "claude-code", "agent-skills"]
+}
