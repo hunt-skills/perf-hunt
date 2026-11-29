@@ -13,8 +13,36 @@ The orchestration borrows from [Cloudflare's security-audit skill](https://githu
 - `coverage-ledger.json`, `findings.json` — machine-readable, validated by the included scripts
 
 ## Install
-Claude Code, personal: unzip the release `.skill` (or copy the `perf-hunt/` folder) into `~/.claude/skills/`. Project-wide: into `<repo>/.claude/skills/`. The folder layout follows the [Agent Skills](https://agentskills.io) format, so other skill-aware agents can load it too.
 
+**Claude Code** (2.1.275 or later), one step:
+
+    /plugin install perf-hunt --marketplace hunt-skills/perf-hunt
+
+Older versions, two steps: `/plugin marketplace add hunt-skills/perf-hunt`, then
+`/plugin install perf-hunt@hunt-skills`.
+
+**claude.ai**: Plugins → Add → Add marketplace → `https://github.com/hunt-skills/perf-hunt`,
+then install perf-hunt from it.
+
+**Manual**: unzip the release `.skill` into `~/.claude/skills/`, or copy `skills/perf-hunt/`
+into `<repo>/.claude/skills/` for a project.
+
+**For a whole team**, commit this to the project's `.claude/settings.json` and everyone
+who opens the repo is prompted to install:
+
+    {
+      "extraKnownMarketplaces": {
+        "hunt-skills": { "source": { "source": "github", "repo": "hunt-skills/perf-hunt" } }
+      },
+      "enabledPlugins": { "perf-hunt@hunt-skills": true }
+    }
+
+## Use
+
+Installed as a plugin, the skill is `/perf-hunt:perf-hunt`; copied into a skills folder,
+it is `/perf-hunt`. It also loads on its own when you ask for a performance audit.
+
+    /perf-hunt:perf-hunt quick, scope to services/orders, output ~/perf-hunt/<repo>/run-1
 ## Use
 ```
 /perf-hunt quick, scope to app/orders and services/orders, output ~/perf-hunt/<repo>/run-1
