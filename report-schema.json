@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "perf-hunt findings",
+  "type": "object",
+  "required": ["run_id", "profile", "run_status", "records"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "profile": {"enum": ["quick", "standard", "deep"]},
+    "run_status": {"enum": ["complete", "incomplete"]},
+    "incomplete_reason": {"type": "string"},
+    "scale_reference_date": {"type": "string"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["fingerprint", "verdict", "class", "title", "trace", "coverage_ids"],
+      "properties": {
+        "fingerprint": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$"},
+        "verdict": {"enum": ["confirmed", "needs_validation", "rejected"]},
+        "class": {"type": "string"},
+        "title": {"type": "string"},
+        "coverage_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "trace": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "preventing_control": {"type": "string"},
+        "driver": {"type": "string"},
+        "n_at_scale": {"type": ["number", "null"]},
+        "n_source": {"type": "string"},
+        "multiplier_per_request": {"type": ["number", "null"]},
+        "estimate": {"type": "string"},
+        "threshold": {"type": "string"},
+        "severity": {"enum": ["critical", "high", "medium", "low"]},
+        "likelihood": {"type": "string"},
+        "missing_fact": {"type": "string"},
+        "rejection_reason": {"type": "string"},
+        "smallest_fix": {"type": "string"},
+        "structural_fix": {"type": "string"},
+        "signature": {"type": "object", "properties": {"tool": {"type": "string"}, "pattern": {"type": "string"}, "paths": {"type": "array", "items": {"type": "string"}}, "hits": {"type": "integer"}}},
+        "verified_by": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"verdict": {"const": "confirmed"}}}, "then": {"required": ["driver", "n_at_scale", "n_source", "multiplier_per_request", "estimate", "threshold", "severity", "smallest_fix", "verified_by"]}},
+        {"if": {"properties": {"verdict": {"const": "needs_validation"}}}, "then": {"required": ["missing_fact"], "not": {"required": ["severity"]}}},
+        {"if": {"properties": {"verdict": {"const": "rejected"}}}, "then": {"required": ["rejection_reason"]}}
+      ]
+    }
+  }
+}
