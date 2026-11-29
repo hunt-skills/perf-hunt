@@ -12,18 +12,18 @@ jobs:
         with:
           node-version: 20
       - name: findings schema
-        run: node scripts/validate-findings.cjs tests/findings.sample.json
+        run: node skills/perf-hunt/scripts/validate-findings.cjs tests/findings.sample.json
       - name: ledger schema
-        run: node scripts/validate-ledger.cjs tests/ledger.sample.json
+        run: node skills/perf-hunt/scripts/validate-ledger.cjs tests/ledger.sample.json
       - name: negative cases must fail
         run: |
-          ! node scripts/validate-findings.cjs tests/findings.bad.json
-          ! node scripts/validate-ledger.cjs tests/ledger.bad.json
+          ! node skills/perf-hunt/scripts/validate-findings.cjs tests/findings.bad.json
+          ! node skills/perf-hunt/scripts/validate-ledger.cjs tests/ledger.bad.json
       - name: no domain-specific words in core files
         run: |
           ! grep -rniE "doctor ?now|dn-app|facilit|census|patient|encounter|pointclick" --include=*.md --exclude-dir=.github . 
       - name: SKILL.md frontmatter
         run: |
-          head -1 SKILL.md | grep -q '^---$'
-          grep -q '^name: perf-hunt$' SKILL.md
-          grep -q '^description: ' SKILL.md
+          head -1 skills/perf-hunt/SKILL.md | grep -q '^---$'
+          grep -q '^name: perf-hunt$' skills/perf-hunt/SKILL.md
+          grep -q '^description: ' skills/perf-hunt/SKILL.md
