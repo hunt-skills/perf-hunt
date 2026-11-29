@@ -1,0 +1,4 @@
+{"run_id":"bad","profile":"quick","scope_paths":["."],"units":[
+{"coverage_id":"x/C1","surface":"x","class":"C1","starting_paths":["a"],"priority":1,"status":"covered","wave":1,"agent_id":null,"reviewed_paths":[],"checks":[]},
+{"coverage_id":"x/C1","surface":"x","class":"C1","starting_paths":["a"],"priority":1,"status":"deferred","wave":0}
+]}

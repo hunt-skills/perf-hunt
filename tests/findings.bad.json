@@ -1,0 +1,4 @@
+{"run_id":"bad","profile":"quick","run_status":"complete","records":[
+{"fingerprint":"services/a.ts:fn:C1:42","verdict":"confirmed","class":"C1","title":"line number in fingerprint and fixture N","coverage_ids":["x/C1"],"trace":["a:1"],"driver":"rows","n_at_scale":20,"n_source":"fixture data","multiplier_per_request":1,"estimate":"e","threshold":"t","severity":"high","smallest_fix":"f","verified_by":["v1"]},
+{"fingerprint":"b:C2","verdict":"needs_validation","class":"C2","title":"severity on needs_validation","coverage_ids":["y"],"trace":["a"],"missing_fact":"x","severity":"low"}
+]}

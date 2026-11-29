@@ -1,0 +1,5 @@
+{"run_id":"sample","profile":"quick","scope_paths":["."],"prior_run":null,"units":[
+{"coverage_id":"api/orders.list/C1","surface":"api/orders.list","class":"C1","starting_paths":["app/api/orders/route.ts"],"priority":1,"status":"candidate","wave":1,"agent_id":"h-01","reviewed_paths":["app/api/orders/route.ts","services/orders/list.ts"],"checks":["traced list query to findMany; no take"],"candidate_fingerprints":["services/orders/list.ts:listOrders:C1"],"unresolved_facts":[],"reason":null,"attempts":[]},
+{"coverage_id":"api/orders.list/C2","surface":"api/orders.list","class":"C2","starting_paths":["app/api/orders/route.ts"],"priority":1,"status":"covered","wave":1,"agent_id":"h-01","reviewed_paths":["services/orders/list.ts"],"checks":["no awaits inside loops"],"candidate_fingerprints":[],"unresolved_facts":[],"reason":null,"attempts":[]},
+{"coverage_id":"journey/orders-sort-paginate","surface":"page/orders","class":"journey","starting_paths":["app/orders/page.tsx"],"priority":3,"status":"deferred","wave":0,"agent_id":null,"reviewed_paths":[],"checks":[],"candidate_fingerprints":[],"unresolved_facts":[],"reason":"quick_profile","attempts":[]}
+]}
