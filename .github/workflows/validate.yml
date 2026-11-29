@@ -1,0 +1,29 @@
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: findings schema
+        run: node scripts/validate-findings.cjs tests/findings.sample.json
+      - name: ledger schema
+        run: node scripts/validate-ledger.cjs tests/ledger.sample.json
+      - name: negative cases must fail
+        run: |
+          ! node scripts/validate-findings.cjs tests/findings.bad.json
+          ! node scripts/validate-ledger.cjs tests/ledger.bad.json
+      - name: no domain-specific words in core files
+        run: |
+          ! grep -rniE "doctor ?now|dn-app|facilit|census|patient|encounter|pointclick" --include=*.md --exclude-dir=.github . 
+      - name: SKILL.md frontmatter
+        run: |
+          head -1 SKILL.md | grep -q '^---$'
+          grep -q '^name: perf-hunt$' SKILL.md
+          grep -q '^description: ' SKILL.md
